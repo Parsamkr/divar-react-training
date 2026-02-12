@@ -1,0 +1,34 @@
+import toast from "react-hot-toast";
+import { sendOTP } from "../../services/auth";
+import styles from "./SendOtpForm.module.css";
+
+function SendOtpForm({ setStep, mobile, setMobile }) {
+  const submitHandler = async (e) => {
+    e.preventDefault();
+    if (mobile.length !== 11) return;
+    const { response, error } = await sendOTP(mobile);
+    if (error) return toast.error(error.response.data.message);
+    if (response) setStep(2);
+  };
+
+  return (
+    <form onSubmit={submitHandler} className={styles.form}>
+      <p>ورود به حساب کاربری</p>
+      <span>
+        برای استفاده از امکانات دیوار باید شماره موبایل خود را وارد کنید. کد
+        تایید به این شماره ارسال میشود.
+      </span>
+      <label htmlFor="input">شماره موبایل خود را وارد کنید</label>
+      <input
+        type="text"
+        id="input"
+        placeholder="09189990099"
+        value={mobile}
+        onChange={(e) => setMobile(e.target.value)}
+      />
+      <button type="submit">ارسال کد تایید</button>
+    </form>
+  );
+}
+
+export default SendOtpForm;

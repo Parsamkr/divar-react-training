@@ -1,0 +1,42 @@
+.form {
+  max-width: 500px;
+  margin: 200px auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+  border: 1px solid silver;
+}
+
+.form p {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.form span {
+  color: grey;
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+}
+
+.form input {
+  padding: 5px;
+  margin: 10px 0 20px;
+  border: 1px solid silver;
+  border-radius: 5px;
+}
+
+.form label {
+  font-size: 0.8rem;
+}
+
+.form button {
+  padding: 5px 10px;
+  border: none;
+  background-color: #a62626;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
